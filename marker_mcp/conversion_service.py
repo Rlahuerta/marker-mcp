@@ -14,6 +14,7 @@ import contextlib
 import gc
 import mimetypes
 import os
+import sys
 import tempfile
 import warnings
 from inspect import Parameter, signature
@@ -239,9 +240,9 @@ _MODELS: Optional[dict] = None
 
 try:
     _MODELS = _create_models()
-    print("✅ Marker models loaded successfully.")
+    print("✅ Marker models loaded successfully.", file=sys.stderr)
 except Exception as _exc:
-    print(f"❌ Failed to load Marker models: {_exc}")
+    print(f"❌ Failed to load Marker models: {_exc}", file=sys.stderr)
 
 
 # ---------------------------------------------------------------------------
